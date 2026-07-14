@@ -32,6 +32,24 @@ with open("cleaned_sales_updated.csv", "w", encoding="utf-8", newline="") as csv
     writer.writerows(sales)
 
 
+new_sales = []
+profit_per_category = {}
+with open("cleaned_sales_updated.csv", "r", encoding="utf-8", newline="") as csvfile:
+    reader = csv.DictReader(csvfile)
+    for row in reader:
+        new_sales.append(row)
+
+for sale in new_sales:
+    category = sale["product_category"]
+    if category not in profit_per_category:
+        profit_per_category[category] = 0
+    profit_per_category[category] += float(sale["net_profit"])
+average_profit = sum(profit_per_category.values()) / len(profit_per_category)
+
+
+
+
+
 
 
 
