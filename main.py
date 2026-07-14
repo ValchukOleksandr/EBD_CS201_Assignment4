@@ -21,5 +21,18 @@ for sale in sales:
 for region in tariffs:
     if tariffs[region] == "N/A":
         tariffs[region] = 0
+    tariffs[region] = float(tariffs[region])
+
+for sale in sales:
+    sale["net_profit"] = round(sale["revenue"] - (sale["revenue"] * (tariffs[sale["region"]]/100)),2)
+
+with open("cleaned_sales_updated.csv", "w", encoding="utf-8", newline="") as csvfile:
+    writer = csv.DictWriter(csvfile, fieldnames=sales[0].keys())
+    writer.writeheader()
+    writer.writerows(sales)
+
+
+
+
 
 
