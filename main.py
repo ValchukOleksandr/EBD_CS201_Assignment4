@@ -45,10 +45,12 @@ for sale in new_sales:
         profit_per_category[category] = 0
     profit_per_category[category] += float(sale["net_profit"])
 average_profit = sum(profit_per_category.values()) / len(profit_per_category)
-
-
-
-
+top_categories = {
+    category: profit for category, profit in profit_per_category.items() if profit > average_profit
+}
+sorted_categories = dict(sorted(top_categories.items(), key=lambda x: x[1], reverse=True))
+with open("top_categories.json","w", encoding="utf-8") as file:
+    json.dump(sorted_categories, file, indent=4)
 
 
 
