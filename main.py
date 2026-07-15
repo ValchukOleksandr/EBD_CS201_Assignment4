@@ -1,5 +1,7 @@
 import csv
 import json
+import pandas as pd
+import matplotlib.pyplot as plt
 
 sales = []
 with open("global_sales.csv", "r", encoding="utf-8", newline="") as csvfile:
@@ -52,7 +54,13 @@ sorted_categories = dict(sorted(top_categories.items(), key=lambda x: x[1], reve
 with open("top_categories.json","w", encoding="utf-8") as file:
     json.dump(sorted_categories, file, indent=4)
 
-
-
+df = pd.DataFrame(sorted_categories.items(),columns=["category", "net_profit"])
+print(df)
+df.plot(x="category", y="net_profit", kind="bar")
+plt.title("Top Categories Net Profit")
+plt.xlabel("Category")
+plt.ylabel("Profit")
+plt.xticks(rotation=0)
+plt.show()
 
 
